@@ -22,6 +22,8 @@ public class GitHubTasksTest
         var repository = GitRepository.FromLocalDirectory(RootDirectory).NotNull();
         if (!repository.IsGitHubRepository())
             return;
+        if (repository.Branch == null)
+            return;
 
         var rawUrl = $"https://raw.githubusercontent.com/{repository.Identifier}/{repository.Branch}";
         var blobUrl = $"https://github.com/{repository.Identifier}/blob/{repository.Branch}";
